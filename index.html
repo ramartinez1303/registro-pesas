@@ -93,10 +93,51 @@ textarea { width: 100%; min-height: 64px; margin-top: 10px; border-radius: 10px;
 .summary { margin-top: 8px; font-size: 15px; color: var(--muted); }
 
 /* Barra inferior */
-.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: rgba(15,17,21,.96); border-top: 1px solid var(--line); padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-.tabs button { height: 54px; border-radius: 12px; background: transparent; color: var(--muted); font-weight: 700; font-size: 16px; }
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: rgba(15,17,21,.96); border-top: 1px solid var(--line); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.tabs button { height: 54px; border-radius: 12px; background: transparent; color: var(--muted); font-weight: 700; font-size: 15px; padding: 0 2px; }
 .tabs button[aria-pressed="true"] { background: var(--panel2); color: var(--text); }
 .view[hidden] { display: none; }
+
+/* Plan 90 */
+.p-head { background: linear-gradient(135deg, #16233a, #181b22); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 12px; margin: 12px 0 8px; }
+.p-day { font-size: 26px; font-weight: 800; }
+.bar { height: 10px; border-radius: 99px; background: var(--panel2); overflow: hidden; margin-top: 4px; }
+.bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.p-next { background: #13284a; border: 1px solid #23406e; border-radius: var(--r); padding: 12px; margin: 8px 0; }
+.p-date { display: flex; align-items: center; gap: 8px; margin: 12px 0 4px; }
+.p-date .grow { flex: 1; }
+.p-date .weekbtn[disabled] { opacity: .35; }
+.p-foco { border-left: 4px solid var(--warn); }
+.p-score { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+.p-ring { flex: none; width: 62px; height: 62px; border-radius: 50%; border: 4px solid var(--panel2); display: grid; place-items: center; font-weight: 800; font-size: 18px; }
+.p-ring.ok { border-color: var(--ok); color: var(--ok); }
+.check { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 11px 2px; background: transparent; border-top: 1px solid var(--line); font-size: 16px; }
+.check .grow { flex: 1; }
+.check .box { flex: none; width: 28px; height: 28px; border-radius: 8px; border: 2px solid #3a4150; display: grid; place-items: center; font-weight: 800; }
+.check.on .box { background: var(--ok); border-color: var(--ok); color: #05150e; }
+.check.on .grow { color: var(--muted); }
+.p-agua { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.p-agua .grow { flex: 1; }
+.pm-s { flex: none; width: 52px; height: 52px; border-radius: 12px; background: var(--panel2); font-size: 26px; font-weight: 700; }
+.p-tot { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.p-tot b { font-size: 18px; }
+.p-meal { border-top: 1px solid var(--line); padding: 10px 0 4px; margin-top: 8px; }
+.p-meal-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 8px 10px; border-radius: 10px; background: var(--panel2); font-size: 14px; font-weight: 700; text-align: left; line-height: 1.25; }
+.chip[aria-pressed="true"] { background: #10361f; color: var(--ok); box-shadow: inset 0 0 0 1px #2c7a57; }
+.p-items { margin-top: 6px; }
+.p-extra { display: grid; grid-template-columns: 1fr 64px 64px auto; gap: 6px; margin-top: 8px; }
+.p-extra input { height: 40px; border-radius: 10px; border: 1px solid var(--line); background: #0b0d11; padding: 0 8px; font-size: 15px; width: 100%; min-width: 0; }
+.tl-row { display: flex; gap: 10px; padding: 9px 6px; border-top: 1px solid var(--line); }
+.tl-row .grow { flex: 1; }
+.tl-row.past { opacity: .4; }
+.tl-row.next { background: #13284a; border-radius: 10px; border-top-color: transparent; }
+.tl-h { flex: none; width: 68px; font-weight: 700; font-size: 14px; color: var(--info); padding-top: 2px; }
+.kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.kpi > div { background: var(--panel2); border-radius: 10px; padding: 8px 4px; text-align: center; }
+.kpi b { display: block; font-size: 19px; margin: 2px 0; }
+.p-det summary { font-weight: 700; padding: 8px 0; cursor: pointer; }
 
 /* Progreso */
 .prog { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; margin: 10px 0; }
@@ -209,8 +250,14 @@ textarea { width: 100%; min-height: 64px; margin-top: 10px; border-radius: 10px;
   </div>
 </section>
 
+<!-- ============ PLAN 90 ============ -->
+<section id="v-plan" class="view" hidden>
+  <div class="wrap" id="plan-root"></div>
+</section>
+
 <nav class="tabs" role="tablist">
   <button data-view="hoy" aria-pressed="true">Hoy</button>
+  <button data-view="plan" aria-pressed="false">Plan 90</button>
   <button data-view="progreso" aria-pressed="false">Progreso</button>
   <button data-view="yo" aria-pressed="false">Yo</button>
 </nav>
@@ -413,7 +460,8 @@ function migrarPecDeck(d) {
 // ---------- Estado persistente
 function estadoVacio() {
   return { version: 1, ajustes: { semana: 1, dia: 'TORSO A', vista: 'hoy', ultimaExportacion: null, migSinTopSet: true, migPecDeck: true, migPecDeck2: true },
-    registros: {}, perfil: { edad: '', altura: '', sexo: '' }, cuerpo: [], sueno: [], personalizados: [] };
+    registros: {}, perfil: { edad: '', altura: '', sexo: '' }, cuerpo: [], sueno: [], personalizados: [],
+    dieta: { inicio: null, pesoInicio: null, kcal: null, dias: {} } };
 }
 function cargar() {
   try {
@@ -434,6 +482,7 @@ function normalizar(d) {
     sueno: Array.isArray(d.sueno) ? d.sueno : [],
     personalizados: Array.isArray(d.personalizados) ? d.personalizados : [],
     musculosPers: d.musculosPers && typeof d.musculosPers === 'object' ? d.musculosPers : {},
+    dieta: Object.assign(base.dieta, d.dieta && typeof d.dieta === 'object' ? d.dieta : {}, { dias: d.dieta && d.dieta.dias && typeof d.dieta.dias === 'object' ? d.dieta.dias : {} }),
   }));
 }
 let S = cargar();
@@ -916,11 +965,407 @@ $('importar-file').addEventListener('change', async (e) => {
   } catch (err) { alert('No se pudo importar: ' + err.message); }
 });
 
+// ---------- PLAN 90 (déficit) — datos de Plan_90_Dias_Perdida_Grasa.xlsx
+const COMIDAS = [{"n": "Desayuno", "o": [{"n": "Mangú con huevos", "k": 571, "p": 32, "c": 58, "f": 25, "i": ["Plátano verde hervido — 180 g (1 plátano mediano)", "Huevo entero — 150 g (3 huevos)", "Claras de huevo — 100 g (3 claras)", "Aceite (oliva o vegetal) — 10 g (2 cucharaditas)"]}, {"n": "Avena proteica", "k": 539, "p": 42, "c": 83, "f": 6, "i": ["Avena en hojuelas (cruda) — 60 g (2/3 taza)", "Leche descremada — 250 g (1 taza)", "Proteína whey (polvo) — 30 g (1 scoop)", "Guineo maduro — 120 g (1 mediano)"]}, {"n": "Tostadas con huevo y aguacate", "k": 540, "p": 39, "c": 55, "f": 20, "i": ["Pan integral — 60 g (2 rebanadas)", "Huevo entero — 100 g (2 huevos)", "Claras de huevo — 150 g (4-5 claras)", "Aguacate — 50 g (1/4 mediano)", "Guineo maduro — 100 g (1 pequeño)"]}]}, {"n": "Almuerzo", "o": [{"n": "La bandera (pollo)", "k": 717, "p": 57, "c": 83, "f": 16, "i": ["Arroz blanco cocido — 170 g (1 taza)", "Habichuelas rojas cocidas — 120 g (2/3 taza (con poco caldo))", "Pechuga de pollo cocida — 130 g (≈170 g crudo; palma grande)", "Ensalada / vegetales mixtos — 150 g (2 tazas)", "Aceite (oliva o vegetal) — 10 g (2 cucharaditas)"]}, {"n": "Res con batata", "k": 661, "p": 51, "c": 75, "f": 18, "i": ["Res molida 90/10 cocida — 140 g (≈180 g crudo)", "Batata hervida — 250 g (1 batata mediana-grande)", "Habichuelas rojas cocidas — 100 g (1/2 taza)", "Ensalada / vegetales mixtos — 150 g (2 tazas)"]}, {"n": "Cerdo con yautía", "k": 732, "p": 51, "c": 89, "f": 19, "i": ["Lomo de cerdo cocido — 170 g (≈230 g crudo)", "Yautía hervida — 200 g (1 taza en trozos)", "Arroz blanco cocido — 60 g (1/3 taza)", "Ensalada / vegetales mixtos — 150 g (2 tazas)", "Aceite (oliva o vegetal) — 10 g (2 cucharaditas)"]}]}, {"n": "Merienda / pre-entreno", "o": [{"n": "Yogur con guineo y avena", "k": 338, "p": 26, "c": 55, "f": 3, "i": ["Yogur griego natural 0% — 200 g (3/4 taza)", "Guineo maduro — 120 g (1 mediano)", "Avena en hojuelas (cruda) — 30 g (1/3 taza)"]}, {"n": "Sándwich de atún", "k": 339, "p": 37, "c": 31, "f": 7, "i": ["Pan integral — 60 g (2 rebanadas)", "Atún en agua (escurrido) — 110 g (1 lata de 5 oz)", "Aguacate — 30 g (2 cucharadas)", "Ensalada / vegetales mixtos — 50 g (lechuga, tomate, cebolla)"]}, {"n": "Batido", "k": 388, "p": 38, "c": 47, "f": 7, "i": ["Proteína whey (polvo) — 30 g (1 scoop)", "Leche descremada — 300 g (1 1/4 taza)", "Guineo maduro — 120 g (1 mediano)", "Mantequilla de maní — 10 g (2 cucharaditas)"]}]}, {"n": "Cena / post-entreno", "o": [{"n": "Pollo con arroz", "k": 538, "p": 46, "c": 50, "f": 15, "i": ["Pechuga de pollo cocida — 130 g (≈170 g crudo; palma grande)", "Arroz blanco cocido — 150 g (7/8 taza)", "Ensalada / vegetales mixtos — 150 g (2 tazas)", "Aceite (oliva o vegetal) — 10 g (2 cucharaditas)"]}, {"n": "Sardinas, huevos y plátano", "k": 536, "p": 41, "c": 46, "f": 22, "i": ["Sardinas en aceite (escurridas) — 100 g (1 lata escurrida)", "Huevo entero — 100 g (2 huevos)", "Plátano verde hervido — 120 g (2/3 de plátano)", "Ensalada / vegetales mixtos — 150 g (2 tazas)"]}, {"n": "Res con arroz y habichuelas", "k": 572, "p": 44, "c": 63, "f": 15, "i": ["Res molida 90/10 cocida — 120 g (≈155 g crudo)", "Arroz blanco cocido — 130 g (3/4 taza)", "Habichuelas rojas cocidas — 80 g (1/2 taza rasa)", "Ensalada / vegetales mixtos — 150 g (2 tazas)"]}]}, {"n": "Snack proteico (noche u horario libre)", "o": [{"n": "Batido de whey en agua", "k": 120, "p": 24, "c": 3, "f": 2, "i": ["Proteína whey (polvo) — 30 g (1 scoop)"]}, {"n": "Yogur griego", "k": 118, "p": 21, "c": 7, "f": 1, "i": ["Yogur griego natural 0% — 200 g (3/4 taza)"]}, {"n": "Huevos y claras", "k": 150, "p": 23, "c": 1, "f": 5, "i": ["Huevo entero — 50 g (1 huevo)", "Claras de huevo — 150 g (4-5 claras)"]}]}];
+const COMIDA_INFO = [
+  { k: 'des', t: 'Desayuno', h: '6:45 am' },
+  { k: 'alm', t: 'Almuerzo', h: '1:40 pm' },
+  { k: 'mer', t: 'Merienda pre-entreno', h: '4:45 pm' },
+  { k: 'cen', t: 'Cena post-entreno', h: '8:30 pm' },
+  { k: 'snk', t: 'Snack proteico', h: 'Opcional' },
+];
+const SNACKS = [['Yogur griego 0% (200 g)', 118, 21], ['Batido de whey en agua', 120, 24], ['Atún en agua (1 lata)', 128, 28], ['2 huevos duros', 143, 13], ['Claras + 1 huevo', 150, 23], ['Leche descremada + whey', 205, 32], ['Queso blanco bajo en grasa (60 g)', 110, 14]];
+const SEMANA_TIPO = [ // índice = getDay() (0 = domingo)
+  { t: 'Descanso', d: 'Caminar y descansar. Buen día para preparar las comidas de la semana.' },
+  { t: 'Torso A', d: 'Pesas a las 7:00 pm.', dia: 'TORSO A' },
+  { t: 'Pierna A', d: 'Pesas a las 7:00 pm.', dia: 'PIERNA A' },
+  { t: 'Cardio MIIT', d: '15-20 min en bici o remo: 1 min fuerte (RPE 6-7) / 1 min suave. Si te deja pesado para el jueves, hazlo suave (zona 2).' },
+  { t: 'Torso B', d: 'Pesas a las 7:00 pm.', dia: 'TORSO B' },
+  { t: 'Pierna B', d: 'Pesas a las 7:00 pm.', dia: 'PIERNA B' },
+  { t: 'Cardio intervalos', d: '20-25 min: 8-10 rondas de 20-30 s fuerte / 60-90 s suave.' },
+];
+const FOCO = [
+  'Pesarte cada mañana y anotarlo. Balanza de cocina para las comidas.',
+  'Proteína en cada comida; llegar al objetivo diario 6 de 7 días.',
+  'Pasos ≥ 8.000 todos los días (caminata extra si no llegas).',
+  'Preparar comidas el domingo (pollo, arroz, habichuelas, víveres para 3-4 días).',
+  'Fines de semana: mismo pesaje, misma proteína, 1 comida libre planificada.',
+  'Comer fuera con la regla: proteína + vegetales + 1 porción de carbohidrato.',
+  'Dormir 7+ horas: misma hora de acostarte, nada de cafeína después de las 2 pm.',
+  'Revisión mensual 2. Si te estancaste, primero pasos, después calorías.',
+  'Agua y fibra: 3 L/día y vegetales en almuerzo y cena.',
+  'Antojos: 1 gusto planificado de 150-250 kcal dentro de las calorías del día.',
+  'Mantener todo lo anterior en piloto automático; no añadir nada nuevo.',
+  'Prepara la salida: decide si sigues en déficit o pasas a mantenimiento.',
+  'Revisión final y salida del déficit: +100-150 kcal por semana hasta estabilizar el peso.',
+];
+const REGLAS_SI = [
+  ['Hambre fuerte entre comidas', 'Un vaso de agua y espera 10 min. Si sigue, snack proteico (yogur griego, atún, huevos).'],
+  ['Antojo dulce o salado', 'Gusto planificado de 150-250 kcal, contado dentro del día.'],
+  ['Comer fuera', 'Proteína + vegetales + 1 porción de carbohidrato. Salsas aparte, mejor plancha u horno que frito.'],
+  ['Fin de semana / salida', 'Mismo pesaje y proteína, 1 comida libre. En las otras comidas, 200-300 kcal menos (sin ayunar).'],
+  ['Alcohol', 'Máximo 2 tragos, mejor en día sin pesas. Cerveza ≈ 150 kcal, trago con refresco ≈ 200.'],
+  ['Me salté un entreno', 'Nunca dos veces seguidas: hazlo al día siguiente y corre el resto.'],
+  ['Comí de más', 'Vuelve al plan en la siguiente comida. Sin ayuno ni cardio extra.'],
+  ['Dormí mal', 'Entrena igual pero sin buscar récords. Esa noche, acuéstate temprano.'],
+  ['Semana cargada', 'Día mínimo viable + 2 sesiones de pesas (Torso A y Pierna A).'],
+  ['Estancado 2 semanas cumpliendo', 'Primero +1.500-2.000 pasos/día; si sigue igual, −100-150 kcal.'],
+];
+
+let planFecha = null; // fecha que se está viendo en la pestaña (no se guarda)
+
+function isoLocal(d) { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 10); }
+function fechaDe(iso) { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); }
+function sumarDias(iso, n) { const d = fechaDe(iso); d.setDate(d.getDate() + n); return isoLocal(d); }
+function difDias(a, b) { return Math.round((fechaDe(b) - fechaDe(a)) / 86400000); }
+function r10(n) { return Math.round(n / 10) * 10; }
+function miles(n) { return Math.round(n).toLocaleString('es-DO'); }
+
+function ultimoPeso() {
+  const c = S.cuerpo.filter((x) => x.peso !== null && x.peso !== undefined).sort((a, b) => b.fecha.localeCompare(a.fecha));
+  return c.length ? c[0].peso : null;
+}
+function objetivos() {
+  const D = S.dieta;
+  const lb = D.pesoInicio || ultimoPeso() || 183;
+  const kg = lb / 2.20462;
+  const cm = parseNum(S.perfil.altura) || 180.3;
+  const edad = parseNum(S.perfil.edad) || 23;
+  const bmr = 10 * kg + 6.25 * cm - 5 * edad + (S.perfil.sexo === 'Mujer' ? -161 : 5);
+  const mant = bmr * 1.5;
+  const kcal = D.kcal || r10(mant - 500);
+  const prot = Math.round(2.1 * kg), grasa = Math.round(0.8 * kg);
+  return { kcal, prot, grasa, carb: Math.max(0, Math.round((kcal - prot * 4 - grasa * 9) / 4)), piso: r10(bmr * 1.1), mant: r10(mant), lb };
+}
+function diaReg(f, crear) {
+  if (!S.dieta.dias[f] && crear) S.dieta.dias[f] = { com: {}, extra: [], pasos: null, agua: 0, man: {} };
+  return S.dieta.dias[f] || null;
+}
+function totalesDia(f) {
+  const d = diaReg(f);
+  const t = { k: 0, p: 0, c: 0, g: 0 };
+  if (!d) return t;
+  COMIDA_INFO.forEach((ci, i) => {
+    const o = d.com[ci.k];
+    if (o === undefined || o === null) return;
+    const op = COMIDAS[i].o[o];
+    if (op) { t.k += op.k; t.p += op.p; t.c += op.c; t.g += op.f; }
+  });
+  for (const e of d.extra || []) { t.k += e.k || 0; t.p += e.p || 0; }
+  return t;
+}
+function pesoDelDia(f) {
+  const c = S.cuerpo.filter((x) => x.fecha === f && x.peso !== null && x.peso !== undefined);
+  return c.length ? c[c.length - 1].peso : null;
+}
+function semanaPlan(f) { return S.dieta.inicio ? Math.floor(difDias(S.dieta.inicio, f) / 7) + 1 : 1; }
+function metaPasos(f) { return semanaPlan(f) >= 5 ? 9000 : 8000; }
+function checksDia(f) {
+  const d = diaReg(f) || { man: {}, agua: 0, pasos: null };
+  const o = objetivos(), t = totalesDia(f);
+  const tipo = SEMANA_TIPO[fechaDe(f).getDay()];
+  const entrenoHecho = Object.values(S.registros).some((r) => r.fecha === f && tieneDatos(r));
+  const noche = S.sueno.find((s) => s.fecha === f);
+  const lista = [
+    ['peso', 'Pesarme en la mañana', pesoDelDia(f) !== null],
+    ['prot', 'Proteína ≥ ' + (o.prot - 10) + ' g', t.p >= o.prot - 10],
+    ['cal', 'Calorías en rango (' + miles(o.kcal - 100) + '–' + miles(o.kcal + 100) + ')', t.k > 0 && Math.abs(t.k - o.kcal) <= 100],
+    ['pasos', 'Pasos ≥ ' + miles(metaPasos(f)), (d.pasos || 0) >= metaPasos(f)],
+    ['entreno', tipo.dia || tipo.t !== 'Descanso' ? 'Entreno de hoy: ' + tipo.t : 'Descanso (caminar)', tipo.t === 'Descanso' ? true : entrenoHecho],
+    ['agua', 'Agua ~3 L', (d.agua || 0) >= 3],
+    ['sueno', 'Dormir 7+ horas', !!noche && noche.horas >= 7],
+  ];
+  return lista.map(([k, t2, auto]) => ({ k, t: t2, auto, val: d.man && d.man[k] !== undefined ? d.man[k] : auto }));
+}
+function diaCumplido(f) { const c = checksDia(f); return c.find((x) => x.k === 'prot').val && c.find((x) => x.k === 'cal').val; }
+function racha() {
+  let f = hoyISO(), n = 0;
+  if (!diaCumplido(f)) f = sumarDias(f, -1);
+  while (S.dieta.inicio && f >= S.dieta.inicio && diaCumplido(f)) { n++; f = sumarDias(f, -1); }
+  return n;
+}
+function promedioSemana(w) {
+  const desde = sumarDias(S.dieta.inicio, (w - 1) * 7), hasta = sumarDias(desde, 6);
+  const v = S.cuerpo.filter((x) => x.fecha >= desde && x.fecha <= hasta && x.peso !== null && x.peso !== undefined).map((x) => x.peso);
+  return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+}
+function revisionSemanas() {
+  const hoy = hoyISO();
+  const actual = Math.min(13, semanaPlan(hoy));
+  const o = objetivos();
+  const filas = [];
+  for (let w = 1; w <= actual; w++) {
+    const desde = sumarDias(S.dieta.inicio, (w - 1) * 7);
+    const dias = Math.max(1, Math.min(7, difDias(desde, hoy) + 1));
+    let cumplidos = 0;
+    for (let i = 0; i < dias; i++) if (diaCumplido(sumarDias(desde, i))) cumplidos++;
+    const prom = promedioSemana(w);
+    const ant = w > 1 ? promedioSemana(w - 1) : null;
+    const ant2 = w > 2 ? promedioSemana(w - 2) : null;
+    const ritmo = prom !== null && ant ? (ant - prom) / ant * 100 : null;
+    const ritmo2 = prom !== null && ant2 ? (ant2 - prom) / ant2 * 100 / 2 : ritmo;
+    const cumpl = Math.round(cumplidos / dias * 100);
+    let txt, cls;
+    if (w <= 2) { txt = 'No ajustar: las primeras bajadas son agua y glucógeno.'; cls = 'sin'; }
+    else if (prom === null || ritmo2 === null) { txt = 'Faltan pesajes para decidir. Pésate cada mañana.'; cls = 'sin'; }
+    else if (ritmo2 > 1.0) { txt = 'Bajando muy rápido: +100 a +150 kcal (carbohidratos alrededor del entreno).'; cls = 'revisar'; }
+    else if (ritmo2 < 0.3 && cumpl < 80) { txt = 'Lento, pero el cumplimiento está bajo (' + cumpl + '%): no bajes calorías, mejora el cumplimiento.'; cls = 'revisar'; }
+    else if (ritmo2 < 0.3 && o.kcal <= o.piso) { txt = 'Estás en el piso de calorías: no bajes más. Revisa lo que anotas (aceite, salsas, bebidas) y sube pasos.'; cls = 'revisar'; }
+    else if (ritmo2 < 0.3) { txt = 'Lento con buen cumplimiento: primero +1.500-2.000 pasos/día. Si ya los haces, −100 a −150 kcal (nunca de la proteína).'; cls = 'mas'; }
+    else { txt = 'Ritmo correcto: mantén todo igual.'; cls = 'subir'; }
+    filas.push({ w, prom, ritmo, cumpl, txt, cls, actual: w === actual });
+  }
+  return filas;
+}
+
+function graficoPeso() {
+  const desde = S.dieta.inicio;
+  const pts = S.cuerpo.filter((x) => x.fecha >= desde && x.peso !== null && x.peso !== undefined).sort((a, b) => a.fecha.localeCompare(b.fecha));
+  if (pts.length < 2) return el('div', { class: 'empty' }, 'La gráfica aparece cuando tengas 2 pesajes o más desde el inicio del plan.');
+  const W = 320, H = 130, pad = 22;
+  const total = Math.max(difDias(desde, pts[pts.length - 1].fecha), 7);
+  const ys = pts.map((p) => p.peso);
+  const min = Math.floor(Math.min(...ys) - 1), max = Math.ceil(Math.max(...ys) + 1);
+  const X = (f) => pad + difDias(desde, f) / total * (W - pad - 6);
+  const Y = (v) => 8 + (max - v) / (max - min) * (H - 26);
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', '100%'); svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'Peso desde el inicio del plan');
+  const add = (tag, a) => { const n = document.createElementNS(ns, tag); for (const k in a) n.setAttribute(k, a[k]); svg.append(n); return n; };
+  for (const v of [min, Math.round((min + max) / 2), max]) {
+    add('line', { x1: pad, x2: W - 4, y1: Y(v), y2: Y(v), stroke: '#2c313c', 'stroke-width': 1 });
+    add('text', { x: 0, y: Y(v) + 4, fill: '#9aa3b2', 'font-size': 10 }).textContent = v;
+  }
+  add('polyline', { points: pts.map((p) => X(p.fecha) + ',' + Y(p.peso)).join(' '), fill: 'none', stroke: '#4f9cff', 'stroke-width': 1.5, 'stroke-opacity': 0.55 });
+  for (const p of pts) add('circle', { cx: X(p.fecha), cy: Y(p.peso), r: 2.5, fill: '#4f9cff' });
+  const semanas = [];
+  for (let w = 1; w <= Math.min(13, semanaPlan(hoyISO())); w++) { const pr = promedioSemana(w); if (pr !== null) semanas.push([sumarDias(desde, (w - 1) * 7 + 3), pr]); }
+  if (semanas.length >= 2) add('polyline', { points: semanas.map(([f, v]) => X(f) + ',' + Y(v)).join(' '), fill: 'none', stroke: '#3ecf8e', 'stroke-width': 2.5 });
+  add('text', { x: pad, y: H - 3, fill: '#9aa3b2', 'font-size': 10 }).textContent = 'Inicio';
+  return el('div', null, svg, el('div', { class: 'small muted' }, '● pesajes diarios   ', el('span', { style: 'color:var(--ok)' }, '━ promedio semanal')));
+}
+
+function agenda(f) {
+  const tipo = SEMANA_TIPO[fechaDe(f).getDay()];
+  const ent = tipo.t === 'Descanso' ? 'Caminata suave 20-30 min (opcional)' : (tipo.dia ? 'Pesas: ' + tipo.t : tipo.t);
+  return [
+    [390, 'Pesarte y 500 ml de agua', 'Después del baño, antes de comer.'],
+    [405, 'Desayuno', 'Proteína + carbohidrato.'],
+    [450, 'Caminar al trabajo', '~3.500-4.000 pasos.'],
+    [820, 'Almuerzo', 'Y 10-15 min caminando después (~1.500 pasos).'],
+    [1005, 'Merienda pre-entreno', 'Proteína + carbohidrato fácil, poca grasa. Mira tus pasos.'],
+    [1140, ent, tipo.d],
+    [1230, 'Cena post-entreno', '35-50 g de proteína + tu porción de arroz o víveres.'],
+    [1290, 'Marca tu día en esta app', 'Snack proteico si tienes hambre.'],
+    [1350, 'Pantalla fuera, a dormir', 'Para llegar a 7-9 horas.'],
+  ];
+}
+function horaTxt(m) { const h = Math.floor(m / 60), mi = m % 60; return ((h + 11) % 12 + 1) + ':' + String(mi).padStart(2, '0') + (h < 12 ? ' am' : ' pm'); }
+
+// ---------- Pantalla de inicio del plan
+function renderPlanInicio(box) {
+  const hoy = hoyISO();
+  const dow = fechaDe(hoy).getDay();
+  const lunes = dow === 1 ? hoy : sumarDias(hoy, (8 - dow) % 7);
+  const fIn = el('input', { type: 'date', value: lunes });
+  const pIn = el('input', { inputmode: 'decimal', autocomplete: 'off', placeholder: 'ej. 183', value: ultimoPeso() ?? '' });
+  box.append(
+    el('h1', null, 'Plan de 90 días'),
+    el('div', { class: 'panel' },
+      el('p', { style: 'margin-top:0' }, 'Perder grasa conservando músculo: déficit moderado, proteína alta, pasos y revisión semanal. Tu rutina de pesas no cambia.'),
+      el('div', { class: 'field' }, el('label', null, 'Fecha de inicio (mejor un lunes)'), fIn),
+      el('div', { class: 'field' }, el('label', null, 'Peso de partida (lb) — idealmente el promedio de 3-7 días'), pIn),
+      el('div', { class: 'actions' }, el('button', { class: 'btn primary grow', onclick: () => {
+        const p = parseNum(pIn.value);
+        if (!fIn.value) { toast('Elige la fecha de inicio'); return; }
+        if (p === null || p < 80 || p > 450) { toast('Escribe tu peso en libras'); return; }
+        S.dieta.inicio = fIn.value; S.dieta.pesoInicio = p; S.dieta.kcal = null;
+        guardar(); renderPlan(); window.scrollTo(0, 0); toast('Plan iniciado');
+      } }, 'Empezar el plan'))));
+}
+
+// ---------- Pestaña principal
+function renderPlan() {
+  const box = $('plan-root'); box.innerHTML = '';
+  if (!S.dieta.inicio) { renderPlanInicio(box); return; }
+  const hoy = hoyISO();
+  if (!planFecha) planFecha = hoy;
+  const f = planFecha;
+  const o = objetivos();
+  const diaN = difDias(S.dieta.inicio, f) + 1;
+  const sem = semanaPlan(f);
+  const antes = diaN < 1, despues = diaN > 91;
+
+  // Encabezado
+  const pct = Math.max(0, Math.min(100, (difDias(S.dieta.inicio, hoy) + 1) / 91 * 100));
+  const diaHoy = difDias(S.dieta.inicio, hoy) + 1;
+  box.append(el('div', { class: 'p-head' },
+    el('div', { class: 'p-day' }, diaHoy < 1 ? 'Empieza en ' + (1 - diaHoy) + (1 - diaHoy === 1 ? ' día' : ' días') : diaHoy > 91 ? 'Plan terminado' : 'Día ' + diaHoy + ' de 91'),
+    el('div', { class: 'small muted' }, diaHoy >= 1 && diaHoy <= 91 ? 'Semana ' + semanaPlan(hoy) + ' de 13 · racha: ' + racha() + (racha() === 1 ? ' día' : ' días') + ' cumpliendo' : 'Inicio: ' + fechaCorta(S.dieta.inicio)),
+    el('div', { class: 'bar', style: 'margin-top:8px' }, el('i', { style: 'width:' + pct + '%' }))));
+
+  // Lo próximo (solo para hoy)
+  if (f === hoy) {
+    const ahora = new Date(); const m = ahora.getHours() * 60 + ahora.getMinutes();
+    const ag = agenda(hoy);
+    const prox = ag.find((x) => x[0] + 30 >= m);
+    if (prox) box.append(el('div', { class: 'p-next' }, el('div', { class: 'small', style: 'color:var(--info);font-weight:700' }, prox[0] <= m ? 'AHORA' : 'LO PRÓXIMO · ' + horaTxt(prox[0])), el('div', { style: 'font-weight:700;font-size:18px' }, prox[1]), el('div', { class: 'small muted' }, prox[2])));
+  }
+
+  // Selector de fecha
+  box.append(el('div', { class: 'p-date' },
+    el('button', { class: 'weekbtn', 'aria-label': 'Día anterior', onclick: () => { planFecha = sumarDias(f, -1); renderPlan(); } }, '‹'),
+    el('div', { class: 'grow', style: 'text-align:center' }, el('div', { style: 'font-weight:700' }, f === hoy ? 'Hoy' : f === sumarDias(hoy, -1) ? 'Ayer' : fechaDe(f).toLocaleDateString('es', { weekday: 'long' })), el('div', { class: 'small muted' }, fechaCorta(f) + (antes || despues ? '' : ' · día ' + diaN + ' · semana ' + sem))),
+    el('button', { class: 'weekbtn', 'aria-label': 'Día siguiente', disabled: f >= hoy, onclick: () => { if (f < hoy) { planFecha = sumarDias(f, 1); renderPlan(); } } }, '›')));
+
+  const tipo = SEMANA_TIPO[fechaDe(f).getDay()];
+  if (!antes && !despues) box.append(el('div', { class: 'panel p-foco' }, el('div', { class: 'small muted' }, 'Hábito foco de la semana ' + sem), el('div', { style: 'font-weight:600' }, FOCO[Math.min(12, sem - 1)])));
+
+  // Checklist
+  const checks = checksDia(f);
+  const nOk = checks.filter((c) => c.val).length;
+  const lista = el('div', { class: 'panel' },
+    el('div', { class: 'p-score' }, el('div', null, el('div', { style: 'font-weight:700;font-size:18px' }, 'Checklist del día'), el('div', { class: 'small muted' }, 'Cuenta como cumplido con proteína y calorías.')), el('div', { class: 'p-ring' + (nOk >= 5 ? ' ok' : '') }, nOk + '/7')));
+  for (const c of checks) {
+    lista.append(el('button', { class: 'check' + (c.val ? ' on' : ''), onclick: () => {
+      const d = diaReg(f, true); const nuevo = !c.val;
+      if (nuevo === c.auto) delete d.man[c.k]; else d.man[c.k] = nuevo;
+      guardar(); renderPlan();
+    } }, el('span', { class: 'box' }, c.val ? '✓' : ''), el('span', { class: 'grow' }, c.t), c.auto && c.val ? el('span', { class: 'small muted' }, 'auto') : null));
+  }
+  lista.append(el('div', { class: 'small muted', style: 'margin-top:8px' }, 'Día malo: solo pesarte, llegar a la proteína y caminar 6.000 pasos. Nunca dos días malos seguidos.'));
+  box.append(lista);
+
+  // Peso, pasos y agua
+  const d = diaReg(f) || { agua: 0, pasos: null };
+  const pesoIn = el('input', { inputmode: 'decimal', autocomplete: 'off', placeholder: 'lb', value: pesoDelDia(f) ?? '' });
+  const pasosIn = el('input', { inputmode: 'numeric', autocomplete: 'off', placeholder: '0', value: d.pasos ?? '' });
+  box.append(el('h2', null, 'Peso, pasos y agua'), el('div', { class: 'panel' },
+    el('div', { class: 'grid2' },
+      el('div', { class: 'field' }, el('label', null, 'Peso (lb)'), pesoIn),
+      el('div', { class: 'field' }, el('label', null, 'Pasos (meta ' + miles(metaPasos(f)) + ')'), pasosIn)),
+    el('div', { class: 'actions' }, el('button', { class: 'btn primary grow', onclick: () => {
+      const p = parseNum(pesoIn.value), pa = parseNum(pasosIn.value);
+      if (p !== null) {
+        const ex = S.cuerpo.find((x) => x.fecha === f && x.peso !== null && x.peso !== undefined);
+        if (ex) ex.peso = p; else S.cuerpo.push({ id: uid(), fecha: f, peso: p, cintura: null });
+      }
+      diaReg(f, true).pasos = pa === null ? null : Math.round(pa);
+      guardar(); renderPlan(); toast('Guardado');
+    } }, 'Guardar peso y pasos')),
+    el('div', { class: 'p-agua' },
+      el('button', { class: 'pm-s', 'aria-label': 'Quitar medio litro', onclick: () => { const r = diaReg(f, true); r.agua = Math.max(0, (r.agua || 0) - 0.5); guardar(); renderPlan(); } }, '−'),
+      el('div', { class: 'grow', style: 'text-align:center' }, el('div', { style: 'font-weight:700;font-size:20px' }, '💧 ' + fmt(d.agua || 0) + ' / 3 L'), el('div', { class: 'bar' }, el('i', { style: 'width:' + Math.min(100, (d.agua || 0) / 3 * 100) + '%;background:var(--info)' }))),
+      el('button', { class: 'pm-s', 'aria-label': 'Añadir medio litro', onclick: () => { const r = diaReg(f, true); r.agua = (r.agua || 0) + 0.5; guardar(); renderPlan(); } }, '+')),
+    el('div', { class: 'small muted', style: 'margin-top:6px' }, 'El peso se guarda también en "Yo". Pésate en las mismas condiciones y compara promedios, no días sueltos.')));
+
+  // Comidas
+  const t = totalesDia(f);
+  const faltaP = o.prot - t.p, faltaK = o.kcal - t.k;
+  const com = el('div', { class: 'panel' },
+    el('div', { class: 'p-tot' },
+      el('div', null, el('div', { class: 'small muted' }, 'Proteína'), el('b', null, Math.round(t.p) + ' / ' + o.prot + ' g'), el('div', { class: 'bar' }, el('i', { style: 'width:' + Math.min(100, t.p / o.prot * 100) + '%;background:var(--ok)' }))),
+      el('div', null, el('div', { class: 'small muted' }, 'Calorías'), el('b', null, miles(t.k) + ' / ' + miles(o.kcal)), el('div', { class: 'bar' }, el('i', { style: 'width:' + Math.min(100, t.k / o.kcal * 100) + '%;background:' + (t.k > o.kcal + 100 ? 'var(--bad)' : 'var(--accent)') })))),
+    el('div', { class: 'small', style: 'margin:8px 0 2px;color:' + (faltaP > 10 ? 'var(--warn)' : 'var(--ok)') }, t.k === 0 ? 'Toca lo que vas comiendo y se suma solo.' : (faltaP > 10 ? 'Te faltan ' + Math.round(faltaP) + ' g de proteína' : '¡Proteína cubierta!') + ' · ' + (faltaK >= 0 ? 'quedan ' + miles(faltaK) + ' kcal' : 'te pasaste ' + miles(-faltaK) + ' kcal')));
+  COMIDA_INFO.forEach((ci, i) => {
+    const sel = d.com ? d.com[ci.k] : undefined;
+    const fila = el('div', { class: 'p-meal' }, el('div', { class: 'p-meal-h' }, el('b', null, ci.t), el('span', { class: 'small muted' }, ci.h)));
+    const chips = el('div', { class: 'chips' });
+    COMIDAS[i].o.forEach((op, j) => chips.append(el('button', { class: 'chip', 'aria-pressed': String(sel === j), onclick: () => {
+      const r = diaReg(f, true);
+      if (r.com[ci.k] === j) delete r.com[ci.k]; else r.com[ci.k] = j;
+      guardar(); renderPlan();
+    } }, el('div', null, op.n), el('div', { class: 'small', style: 'opacity:.8;font-weight:500' }, op.k + ' kcal · ' + op.p + ' g prot'))));
+    fila.append(chips);
+    if (sel !== undefined && COMIDAS[i].o[sel]) fila.append(el('div', { class: 'small muted p-items' }, COMIDAS[i].o[sel].i.join(' · ')));
+    com.append(fila);
+  });
+  // Extras
+  const extras = (d.extra || []);
+  const exBox = el('div', { class: 'p-meal' }, el('div', { class: 'p-meal-h' }, el('b', null, 'Otros / snacks'), el('span', { class: 'small muted' }, 'toca para sumar')));
+  const sch = el('div', { class: 'chips' });
+  for (const [n, k, p] of SNACKS) sch.append(el('button', { class: 'chip', onclick: () => { diaReg(f, true).extra.push({ id: uid(), n, k, p }); guardar(); renderPlan(); toast('+' + p + ' g de proteína'); } }, el('div', null, n), el('div', { class: 'small', style: 'opacity:.8;font-weight:500' }, k + ' kcal · ' + p + ' g')));
+  exBox.append(sch);
+  const nIn = el('input', { placeholder: 'Otra cosa (ej. pica pollo)', autocomplete: 'off' });
+  const kIn = el('input', { inputmode: 'numeric', placeholder: 'kcal', autocomplete: 'off' });
+  const prIn = el('input', { inputmode: 'numeric', placeholder: 'prot g', autocomplete: 'off' });
+  exBox.append(el('div', { class: 'p-extra' }, nIn, kIn, prIn, el('button', { class: 'btn small', onclick: () => {
+    const k = parseNum(kIn.value), p = parseNum(prIn.value);
+    if (k === null && p === null) { toast('Escribe las kcal o la proteína'); return; }
+    diaReg(f, true).extra.push({ id: uid(), n: nIn.value.trim() || 'Otro', k: k || 0, p: p || 0 }); guardar(); renderPlan();
+  } }, 'Sumar')));
+  for (const e of extras) exBox.append(el('div', { class: 'item' }, el('div', { class: 'grow' }, el('span', { style: 'font-weight:600' }, e.n), el('span', { class: 'small muted' }, '  ' + Math.round(e.k) + ' kcal · ' + Math.round(e.p) + ' g')), el('button', { class: 'btn small danger', onclick: () => { const r = diaReg(f, true); r.extra = r.extra.filter((x) => x.id !== e.id); guardar(); renderPlan(); } }, 'Quitar')));
+  com.append(exBox);
+  box.append(el('h2', null, 'Comidas'), com);
+
+  // Agenda del día
+  const ag = el('div', { class: 'panel' }, el('div', { class: 'small muted', style: 'margin-bottom:4px' }, fechaDe(f).toLocaleDateString('es', { weekday: 'long' }) + ': ' + tipo.t));
+  const mAhora = f === hoy ? new Date().getHours() * 60 + new Date().getMinutes() : (f < hoy ? 99999 : -1);
+  let marcado = false;
+  for (const [m, tt, det] of agenda(f)) {
+    let cls = 'tl-row';
+    if (m + 30 < mAhora) cls += ' past'; else if (!marcado && f === hoy) { cls += ' next'; marcado = true; }
+    ag.append(el('div', { class: cls }, el('div', { class: 'tl-h' }, horaTxt(m)), el('div', { class: 'grow' }, el('div', { style: 'font-weight:600' }, tt), el('div', { class: 'small muted' }, det))));
+  }
+  if (tipo.dia) ag.append(el('div', { class: 'actions' }, el('button', { class: 'btn grow', onclick: () => { S.ajustes.dia = tipo.dia; guardar(); mostrar('hoy'); } }, 'Abrir ' + tipo.t + ' en Hoy')));
+  box.append(el('h2', null, 'Horario del día'), ag);
+
+  // Revisión semanal
+  if (difDias(S.dieta.inicio, hoy) >= 0) {
+    const rev = revisionSemanas();
+    const panel = el('div', { class: 'panel' }, graficoPeso());
+    for (const r of rev.slice().reverse()) {
+      panel.append(el('div', { class: 'item', style: 'align-items:flex-start' },
+        el('div', { class: 'grow' },
+          el('div', { style: 'font-weight:700' }, 'Semana ' + r.w + (r.actual ? ' (en curso)' : '')),
+          el('div', { class: 'small muted' }, (r.prom !== null ? 'Promedio ' + fmt(Math.round(r.prom * 10) / 10) + ' lb' : 'Sin pesajes') + (r.ritmo !== null ? ' · ' + (r.ritmo >= 0 ? '−' : '+') + fmt(Math.abs(Math.round(r.ritmo * 100) / 100)) + '%' : '') + ' · cumplimiento ' + r.cumpl + '%'),
+          el('div', { class: 'small', style: 'margin-top:4px' }, el('span', { class: 'pill ' + r.cls, style: 'padding:2px 8px;font-size:12px' }, r.cls === 'subir' ? 'OK' : r.cls === 'sin' ? 'ESPERAR' : r.cls === 'mas' ? 'AJUSTE' : 'REVISAR'), ' ', r.txt))));
+    }
+    box.append(el('h2', null, 'Revisión semanal'), el('p', { class: 'small muted', style: 'margin:0 4px' }, 'Se decide con el promedio de la semana. Ritmo ideal: 0.3% a 1% por semana.'), panel);
+
+    // Metas
+    const pi = S.dieta.pesoInicio;
+    const metas = [['Día 30', 4], ['Día 60', 8.5], ['Día 90', 13]].map(([n, w]) => [n, Math.round(pi * (1 - 0.0075 * w)), Math.round(pi * (1 - 0.0035 * w))]);
+    const actual = (() => { for (let w = Math.min(13, semanaPlan(hoy)); w >= 1; w--) { const p = promedioSemana(w); if (p !== null) return p; } return null; })();
+    box.append(el('h2', null, 'Metas (rangos realistas)'), el('div', { class: 'panel' },
+      el('div', { class: 'kpi' }, ...metas.map(([n, a, b]) => el('div', null, el('span', { class: 'small muted' }, n), el('b', null, a + '–' + b), el('span', { class: 'small muted' }, 'lb')))),
+      el('div', { class: 'small muted', style: 'margin-top:8px' }, 'Partida: ' + fmt(pi) + ' lb' + (actual !== null ? ' · promedio actual: ' + fmt(Math.round(actual * 10) / 10) + ' lb (' + (actual <= pi ? '−' : '+') + fmt(Math.round(Math.abs(pi - actual) * 10) / 10) + ' lb)' : '') + '. Cintura: −1 a −2 cm (día 30), −2 a −4 (día 60), −3 a −6 (día 90).')));
+  }
+
+  // Mis números
+  const kIn2 = el('input', { inputmode: 'numeric', value: o.kcal });
+  box.append(el('h2', null, 'Mis números'), el('div', { class: 'panel' },
+    el('div', { class: 'kpi' },
+      el('div', null, el('span', { class: 'small muted' }, 'Calorías'), el('b', null, miles(o.kcal))),
+      el('div', null, el('span', { class: 'small muted' }, 'Proteína'), el('b', null, o.prot + ' g')),
+      el('div', null, el('span', { class: 'small muted' }, 'Carbos · grasa'), el('b', { style: 'font-size:16px' }, o.carb + ' · ' + o.grasa + ' g'))),
+    el('div', { class: 'small muted', style: 'margin-top:8px' }, 'Mantenimiento estimado ≈ ' + miles(o.mant) + ' kcal. Piso: ' + miles(o.piso) + ' kcal (no bajar de ahí sin revisar). Las porciones de las comidas están pensadas para ~2,270 kcal.'),
+    el('details', { class: 'p-det' }, el('summary', null, 'Ajustar calorías o reiniciar'),
+      el('div', { class: 'field' }, el('label', null, 'Calorías objetivo (cámbialas solo si la revisión semanal lo sugiere)'), kIn2),
+      el('div', { class: 'actions' },
+        el('button', { class: 'btn primary grow', onclick: () => { const k = parseNum(kIn2.value); if (k === null || k < 1200 || k > 5000) { toast('Número no válido'); return; } if (k < o.piso && !confirm('Eso está por debajo del piso (' + o.piso + ' kcal). ¿Seguro?')) return; S.dieta.kcal = Math.round(k); guardar(); renderPlan(); toast('Calorías actualizadas'); } }, 'Guardar calorías'),
+        el('button', { class: 'btn', onclick: () => { S.dieta.kcal = null; guardar(); renderPlan(); toast('Recalculado con tu peso de partida'); } }, 'Recalcular')),
+      el('div', { class: 'actions' }, el('button', { class: 'btn danger grow', onclick: () => { if (confirm('¿Cambiar la fecha de inicio y el peso de partida? Tus días anotados se conservan.')) { S.dieta.inicio = null; guardar(); renderPlan(); window.scrollTo(0, 0); } } }, 'Cambiar inicio del plan')))));
+
+  // Recordatorios
+  box.append(el('h2', null, 'Recordatorios'), el('div', { class: 'panel' },
+    el('p', { class: 'small', style: 'margin-top:0' }, 'Se añaden al Calendario del iPhone y suenan aunque la app esté cerrada: pesarte (6:30 am), merienda pre-entreno (4:45 pm, lun-vie), marcar tu día (9:30 pm), dormir (10:15 pm) y la revisión semanal (domingo 10:00 am). Duran las 13 semanas.'),
+    el('a', { class: 'btn primary', style: 'display:flex;align-items:center;justify-content:center;text-decoration:none', href: 'recordatorios.ics', target: '_blank', rel: 'noopener' }, '📅 Añadir recordatorios al Calendario'),
+    el('p', { class: 'small muted' }, 'En la ventana que se abre toca "Añadir todo". Si no se abre, entra a ramartinez1303.github.io/registro-pesas/recordatorios.ics desde Safari. Para quitarlos: Calendario → evento → Eliminar evento → todos los futuros.')));
+
+  // Reglas
+  const reglas = el('details', { class: 'panel p-det' }, el('summary', null, 'Si pasa esto → entonces hago esto'));
+  for (const [a, b] of REGLAS_SI) reglas.append(el('div', { class: 'item', style: 'display:block' }, el('div', { style: 'font-weight:600' }, a), el('div', { class: 'small muted' }, b)));
+  box.append(el('h2', null, 'Reglas rápidas'), reglas);
+}
+
 // ---------- Navegación
 function mostrar(v) {
   S.ajustes.vista = v; guardar();
   for (const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-pressed', String(b.dataset.view === v));
-  for (const id of ['hoy', 'progreso', 'yo']) $('v-' + id).hidden = id !== v;
+  for (const id of ['hoy', 'plan', 'progreso', 'yo']) $('v-' + id).hidden = id !== v;
+  if (v === 'plan') { planFecha = null; renderPlan(); }
   if (v === 'hoy') renderHoy();
   if (v === 'progreso') renderProgreso();
   if (v === 'yo') renderYo();
@@ -932,6 +1377,7 @@ $('wk-prev').addEventListener('click', () => { if (S.ajustes.semana > 1) { S.aju
 $('wk-next').addEventListener('click', () => { if (S.ajustes.semana < 16) { S.ajustes.semana++; guardar(); renderHoy(); } });
 
 mostrar(S.ajustes.vista || 'hoy');
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.ajustes.vista === 'plan') renderPlan(); });
 
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
