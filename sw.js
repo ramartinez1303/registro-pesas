@@ -1,6 +1,6 @@
 // Guarda la página en el teléfono para que abra sin internet.
 // Al cambiar cualquier archivo, sube el número de versión.
-const CACHE = 'registro-pesas-v6';
+const CACHE = 'registro-pesas-v7';
 const ARCHIVOS = ['./', 'index.html', 'manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
