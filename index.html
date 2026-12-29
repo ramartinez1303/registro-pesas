@@ -186,8 +186,21 @@ textarea { width: 100%; min-height: 64px; margin-top: 10px; border-radius: 10px;
 .sheet .opts { overflow-y: auto; flex: 1; margin: 8px 0; -webkit-overflow-scrolling: touch; }
 .sheet .opt { display: block; width: 100%; text-align: left; padding: 12px; min-height: 48px; border-radius: 10px; background: transparent; border-bottom: 1px solid var(--line); font-size: 16px; }
 .sheet .opt:active { background: var(--panel2); }
-.toast { position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: #2b313d; padding: 10px 16px; border-radius: 99px; font-weight: 600; font-size: 15px; z-index: 30; max-width: 90vw; }
+.toast { position: fixed; left: 50%; bottom: calc(160px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: #2b313d; padding: 10px 16px; border-radius: 99px; font-weight: 600; font-size: 15px; z-index: 30; max-width: 90vw; }
 .toast[hidden] { display: none; }
+.timer { position: fixed; left: 8px; right: 8px; bottom: calc(74px + env(safe-area-inset-bottom)); z-index: 12; background: #13284a; border: 1px solid #284a7a; border-radius: 14px; padding: 8px 10px; display: flex; align-items: center; gap: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.45); }
+.timer[hidden] { display: none; }
+#hoy-list { padding-bottom: 90px; }
+.timer .t-info { flex: 1; min-width: 0; }
+.timer .t-lab { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.timer .t-time { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.timer button { height: 40px; min-width: 44px; border-radius: 10px; background: var(--panel2); font-weight: 700; font-size: 14px; padding: 0 8px; }
+.timer.fin { background: #10361f; border-color: #2c7a57; }
+.timer.fin .t-time { color: var(--ok); font-size: 22px; }
+.meta.rest { color: var(--info); text-decoration: underline dotted; cursor: pointer; }
+.banner.warn { background: #3d2a0c; border-color: #6b4a12; }
+.banner .btn { margin-top: 8px; width: 100%; }
+
 </style>
 </head>
 <body>
@@ -245,6 +258,19 @@ textarea { width: 100%; min-height: 64px; margin-top: 10px; border-radius: 10px;
       <div class="list" id="c-list"></div>
     </div>
 
+    <h2>Medidas (cada 4 semanas)</h2>
+    <div class="panel">
+      <p class="small muted" style="margin-top:0">Mide en frío, por la mañana, siempre igual. Brazo: bíceps contraído en la parte más ancha. Pecho: a la altura de los pezones, con los brazos relajados. Hombros: alrededor de los deltoides, en la parte más ancha.</p>
+      <div class="field"><label for="m-fecha">Fecha</label><input id="m-fecha" type="date"></div>
+      <div class="grid3">
+        <div class="field"><label for="m-brazo">Brazo (cm)</label><input id="m-brazo" inputmode="decimal" autocomplete="off"></div>
+        <div class="field"><label for="m-pecho">Pecho (cm)</label><input id="m-pecho" inputmode="decimal" autocomplete="off"></div>
+        <div class="field"><label for="m-hombros">Hombros (cm)</label><input id="m-hombros" inputmode="decimal" autocomplete="off"></div>
+      </div>
+      <div class="actions"><button class="btn primary grow" id="m-guardar">Guardar medidas</button></div>
+      <div class="list" id="m-list"></div>
+    </div>
+
     <h2>Sueño</h2>
     <div class="panel">
       <div class="muted small">Promedio de los últimos 7 días</div>
@@ -294,6 +320,12 @@ textarea { width: 100%; min-height: 64px; margin-top: 10px; border-radius: 10px;
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
+<div class="timer" id="timer" hidden>
+  <div class="t-info"><div class="t-lab" id="t-lab"></div><div class="t-time" id="t-time">0:00</div></div>
+  <button id="t-menos" aria-label="Quitar 15 segundos">−15</button>
+  <button id="t-mas" aria-label="Sumar 15 segundos">+15</button>
+  <button id="t-cerrar" aria-label="Cerrar temporizador">✕</button>
+</div>
 
 <script>
 // Generado desde Rutina_Hipertrofia_Fuerza_16semanas_v6.xlsx — no editar a mano.
@@ -510,7 +542,7 @@ function migrarOrden2(d) {
 function estadoVacio() {
   return { version: 1, ajustes: { semana: 1, dia: 'TORSO A', vista: 'hoy', ultimaExportacion: null, migSinTopSet: true, migPecDeck: true, migPecDeck2: true, migOrden2: true, programa: 'hip1', semanas: { hip1: 1, v1: 1 }, progMetrica: 'peso', progFiltro: 'todo', progDia: 'todos' },
     registros: {}, perfil: { edad: '', altura: '', sexo: '' }, cuerpo: [], sueno: [], personalizados: [],
-    dieta: { inicio: null, pesoInicio: null, kcal: null, dias: {} } };
+    dieta: { inicio: null, pesoInicio: null, kcal: null, dias: {} }, medidas: [], saltos: {} };
 }
 function cargar() {
   try {
@@ -545,6 +577,8 @@ function normalizar(d) {
     sueno: Array.isArray(d.sueno) ? d.sueno : [],
     personalizados: Array.isArray(d.personalizados) ? d.personalizados : [],
     musculosPers: d.musculosPers && typeof d.musculosPers === 'object' ? d.musculosPers : {},
+    medidas: Array.isArray(d.medidas) ? d.medidas : [],
+    saltos: d.saltos && typeof d.saltos === 'object' ? d.saltos : {},
     dieta: Object.assign(base.dieta, d.dieta && typeof d.dieta === 'object' ? d.dieta : {}, { dias: d.dieta && d.dieta.dias && typeof d.dieta.dias === 'object' ? d.dieta.dias : {} }),
   }))), teniaPrograma);
 }
@@ -703,6 +737,8 @@ function renderHoy() {
       'Hasta entonces: descarga ligera (2 series por ejercicio, ~70% del peso, lejos del fallo). Tu historial está en "Programa anterior" y en Progreso. ',
       el('span', { class: 'muted' }, 'Regla de oro: cuando todas las series lleguen al tope de reps con buena técnica, sube el peso la próxima vez.')));
   }
+  const av = avisosHoy();
+  if (av) list.append(av);
   if (!n) list.append(el('p', { class: 'empty' }, 'No hay ejercicios para este día.'));
   for (let i = 0; i < n; i++) list.append(tarjeta(semana, dia, i));
   renderProgresoDia();
@@ -733,7 +769,8 @@ function tarjeta(semana, dia, idx) {
       ej.fallo ? el('div', { class: 'meta aviso' }, 'Semana de máximo esfuerzo: lleva las series al fallo técnico (RIR 0) sin perder la forma.') : null,
       ej.descarga ? el('div', { class: 'meta aviso' }, 'Descarga: mismo peso que la semana pasada o un 10% menos. Técnica perfecta, lejos del fallo.') : null,
       ej.tec && !ej.cambiado ? el('div', { class: 'meta tec' }, '🎯 ' + ej.tec) : null,
-      ej.nota_rir ? el('div', { class: 'meta' }, 'Opcional: ' + ej.nota_rir) : null));
+      ej.nota_rir ? el('div', { class: 'meta' }, 'Opcional: ' + ej.nota_rir) : null,
+      lineaDescanso(ej, semana, dia, idx)));
   card.append(head);
 
   // Lo de la última vez
@@ -782,6 +819,7 @@ function tarjeta(semana, dia, idx) {
   card.append(el('div', { class: 'actions' },
     el('button', { class: 'btn small', onclick: () => { nota.hidden = !nota.hidden; if (!nota.hidden) nota.focus(); } }, 'Nota'),
     el('button', { class: 'btn small', onclick: () => abrirCambio(semana, dia, idx) }, 'Cambiar'),
+    ej.tipo === 'tiempo' ? null : el('button', { class: 'btn small', 'aria-label': 'Cambiar el salto de peso de este ejercicio', onclick: () => cambiarSalto(ej, idx) }, '±' + fmt(saltoDe(ej.nombre)) + ' lb'),
     el('button', { class: 'btn small danger', onclick: () => vaciar(semana, dia, idx) }, 'Vaciar'),
     el('button', { class: 'btn ok grow', onclick: () => { const r = registro(semana, dia, idx, true); r.hecho = true; tocar(r); guardar(); refrescarTarjeta(idx); renderProgresoDia(); } }, '✓ Terminado')));
   return card;
@@ -804,6 +842,8 @@ function filaSerie(semana, dia, idx, i, ej, ult) {
   };
   wIn.addEventListener('input', () => set('w', parseNum(wIn.value)));
   rIn.addEventListener('input', () => set('r', parseNum(rIn.value) === null ? null : Math.max(0, Math.round(parseNum(rIn.value)))));
+  // Al terminar de escribir las reps (tecla OK o tocar fuera), arranca el descanso de ese ejercicio.
+  rIn.addEventListener('change', () => { if (parseNum(rIn.value) !== null && ej.tipo !== 'test') iniciarDescanso(ej, semana, dia, idx, i); });
   const paso = (d) => {
     let base = parseNum(wIn.value);
     if (base === null) {
@@ -817,9 +857,9 @@ function filaSerie(semana, dia, idx, i, ej, ult) {
   };
   return el('div', { class: 'setrow' },
     el('div', { class: 'lab' }, ej.tipo === 'test' ? 'I' + (i + 1) : 'S' + (i + 1)),
-    el('button', { class: 'pm', 'aria-label': 'Restar 5 lb', onclick: () => paso(-5) }, '−'),
+    el('button', { class: 'pm', 'aria-label': 'Restar peso', onclick: () => paso(-saltoDe(ej.nombre)) }, '−'),
     wIn,
-    el('button', { class: 'pm', 'aria-label': 'Sumar 5 lb', onclick: () => paso(5) }, '+'),
+    el('button', { class: 'pm', 'aria-label': 'Sumar peso', onclick: () => paso(saltoDe(ej.nombre)) }, '+'),
     rIn);
 }
 
@@ -840,10 +880,123 @@ function objetivoHoy(ej, ult) {
   if (PA.id === 'hip1' && (S.ajustes.semana === 1 || S.ajustes.semana === 7)) return { codigo: '', texto: 'Inicio de mesociclo (RIR 3): elige un peso que te deje ~3 reps en reserva al tope del rango. La última vez es referencia, no meta; desde la semana 2 ya vas subiendo.' };
   const p = progresion(ej, ult.series);
   if (!p) return null;
-  const w = p.ancla.w;
-  if (p.codigo === 'subir') return { codigo: 'subir', texto: '↑ Hoy: sube el peso' + (w > 0 ? ' (de ' + fmt(w) + ' a ~' + fmt(w + 5) + ' lb; en máquinas de aislamiento, el salto más pequeño)' : '') + ' y empieza otra vez en ' + ej.min + ' reps.' };
+  const w = p.ancla.w, sal = saltoDe(ej.nombre);
+  if (p.codigo === 'subir') return { codigo: 'subir', texto: '↑ Hoy: sube el peso' + (w > 0 ? ' (de ' + fmt(w) + ' a ' + fmt(w + sal) + ' lb)' : '') + ' y empieza otra vez en ' + ej.min + ' reps.' };
   if (p.codigo === 'mas') return { codigo: 'mas', texto: '→ Hoy: mismo peso' + (w > 0 ? ' (' + fmt(w) + ' lb)' : '') + ' y busca +1 rep. Cuando llegues a ' + ej.max + ' reps, sube.' };
-  return { codigo: 'revisar', texto: '↓ La última vez quedaste por debajo de ' + ej.min + ' reps: repite el peso o baja 5 lb y cuida la técnica.' };
+  return { codigo: 'revisar', texto: '↓ La última vez quedaste por debajo de ' + ej.min + ' reps: repite el peso o baja ' + fmt(sal) + ' lb y cuida la técnica.' };
+}
+
+// ---------- Salto de peso por ejercicio (cada máquina sube distinto)
+const SALTOS = [2.5, 5, 10];
+function saltoDe(nombre) { const v = (S.saltos || {})[canon(nombre)]; return SALTOS.includes(v) ? v : 5; }
+function cambiarSalto(ej, idx) {
+  const a = saltoDe(ej.nombre), nuevo = SALTOS[(SALTOS.indexOf(a) + 1) % SALTOS.length];
+  S.saltos = S.saltos || {}; S.saltos[canon(ej.nombre)] = nuevo; guardar();
+  toast(ej.nombre + ': los botones − / + y la sugerencia ahora usan ' + fmt(nuevo) + ' lb');
+  refrescarTarjeta(idx);
+}
+
+// ---------- Descanso entre series, según estudios
+// · Compuestos: 3 min dieron más hipertrofia que 1 min en hombres entrenados (Schoenfeld 2016) y permiten
+//   más repeticiones en press y prensa (Senna 2009, 2011). En pierna las reps caen más con 2 min que con 5.
+// · Aislamiento: el metaanálisis de Singer 2024 ve ventaja en descansar más de 60 s y casi nada extra más allá de 90 s.
+// · Superseries agonista-antagonista: mismas reps, volumen e hipertrofia que series normales (Zhang 2025).
+const RE_HOMBRO = /lateral|p[aá]jaros|deltoide/i;
+function descansoDe(ej, semana, dia, idx) {
+  const n = ej.nombre, lista = slots(semana, dia), sig = lista[idx + 1], ant = lista[idx - 1];
+  if (ej.superserie && sig && sig.superserie) {
+    const hombro = RE_HOMBRO.test(n) && RE_HOMBRO.test(sig.nombre);
+    return hombro ? { s: 45, txt: '45 s y pasa al segundo ejercicio (ambos son de hombro)', sig: sig.nombre }
+                  : { s: 0, txt: 'Sin descanso: pasa directo al segundo ejercicio', sig: sig.nombre };
+  }
+  if (ej.superserie && ant && ant.superserie) return { s: 90, txt: '1:30 al terminar el par, y repites' };
+  if (ej.tipo === 'tiempo' || /crunch|plancha|piernas colgado|rodillas en paralelas|abdominal/i.test(n)) return { s: 60, txt: '1:00' };
+  if (/talones|gemelo|pantorrilla/i.test(n)) return { s: 90, txt: '1:30' };
+  if (/sentadilla|peso muerto|rumano|hip thrust|b[uú]lgara|zancada|prensa|hack/i.test(n)) return { s: 180, txt: '3:00 (compuesto de pierna)' };
+  if (/curl femoral|extensi[oó]n de cu[aá]dr|aductor|abductor|patada de gl/i.test(n)) return { s: 120, txt: '2:00' };
+  if (/press|jal[oó]n|remo|dominadas|fondos/i.test(n) && !/tr[ií]ceps|franc[eé]s/i.test(n)) return { s: 150, txt: '2:30 (compuesto de torso)' };
+  return { s: 90, txt: '1:30' };
+}
+function mmss(t) { t = Math.max(0, Math.round(t)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
+function lineaDescanso(ej, semana, dia, idx) {
+  if (ej.tipo === 'test') return null;
+  const d = descansoDe(ej, semana, dia, idx);
+  return el('div', { class: 'meta rest', role: 'button', onclick: () => iniciarDescanso(ej, semana, dia, idx, null) }, '⏱ ' + (d.s ? 'Descanso: ' + d.txt + ' · toca para iniciar' : d.txt));
+}
+let tmr = { fin: 0, id: null, total: 0, lock: null, avisado: false };
+let audioCtx = null;
+function desbloquearAudio() {
+  try { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); } catch (e) {}
+}
+document.addEventListener('touchend', desbloquearAudio, { passive: true });
+document.addEventListener('click', desbloquearAudio);
+function pitido() {
+  try {
+    if (!audioCtx) return;
+    [0, 0.25, 0.5].forEach((t) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.frequency.value = 880; o.connect(g); g.connect(audioCtx.destination);
+      g.gain.setValueAtTime(0.25, audioCtx.currentTime + t); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + t + 0.18);
+      o.start(audioCtx.currentTime + t); o.stop(audioCtx.currentTime + t + 0.2);
+    });
+  } catch (e) {}
+  try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
+}
+async function pantallaEncendida(si) {
+  try {
+    if (si && 'wakeLock' in navigator && !tmr.lock) tmr.lock = await navigator.wakeLock.request('screen');
+    if (!si && tmr.lock) { await tmr.lock.release(); tmr.lock = null; }
+  } catch (e) { tmr.lock = null; }
+}
+function iniciarDescanso(ej, semana, dia, idx, serie) {
+  const d = descansoDe(ej, semana, dia, idx);
+  const box = $('timer');
+  if (!d.s) {
+    clearInterval(tmr.id); box.classList.remove('fin');
+    $('t-lab').textContent = 'Superserie'; $('t-time').textContent = '⇄ Ahora: ' + d.sig;
+    $('t-time').style.fontSize = '17px'; box.hidden = false;
+    clearTimeout(tmr.ocultar); tmr.ocultar = setTimeout(() => { if (!tmr.id) box.hidden = true; }, 5000);
+    return;
+  }
+  $('t-time').style.fontSize = '';
+  tmr.total = d.s; tmr.fin = Date.now() + d.s * 1000; tmr.avisado = false;
+  const filas = slots(semana, dia)[idx] ? slots(semana, dia)[idx].series : 0;
+  const ultima = serie !== null && serie >= filas - 1;
+  $('t-lab').textContent = (d.sig ? 'Antes de ' + d.sig : (ultima ? 'Descanso · luego el siguiente ejercicio' : 'Descanso · ' + ej.nombre)) + ' · ' + mmss(d.s);
+  box.classList.remove('fin'); box.hidden = false;
+  clearInterval(tmr.id); clearTimeout(tmr.ocultar);
+  tmr.id = setInterval(pintarTimer, 250); pintarTimer();
+  pantallaEncendida(true);
+}
+function pintarTimer() {
+  const queda = (tmr.fin - Date.now()) / 1000;
+  if (queda > 0) { $('t-time').textContent = mmss(Math.ceil(queda)); return; }
+  $('t-time').textContent = '¡Siguiente serie!';
+  $('timer').classList.add('fin');
+  if (!tmr.avisado) { tmr.avisado = true; pitido(); pantallaEncendida(false); tmr.ocultar = setTimeout(cerrarTimer, 10000); }
+}
+function cerrarTimer() { clearInterval(tmr.id); tmr.id = null; clearTimeout(tmr.ocultar); $('timer').hidden = true; pantallaEncendida(false); }
+$('t-cerrar').addEventListener('click', cerrarTimer);
+$('t-mas').addEventListener('click', () => { if (!tmr.id) return; tmr.fin = Math.max(tmr.fin, Date.now()) + 15000; tmr.avisado = false; $('timer').classList.remove('fin'); clearTimeout(tmr.ocultar); pintarTimer(); });
+$('t-menos').addEventListener('click', () => { if (!tmr.id) return; tmr.fin -= 15000; pintarTimer(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && tmr.id) { pintarTimer(); if (tmr.fin > Date.now()) pantallaEncendida(true); } });
+
+// ---------- Avisos: copia de seguridad semanal y medidas cada 4 semanas
+function diasDesde(iso) { if (!iso) return Infinity; return Math.floor((Date.now() - new Date(iso).getTime()) / 86400000); }
+function avisosHoy() {
+  const box = el('div', null);
+  const hayDatos = Object.values(S.registros).some(tieneDatos);
+  const dExp = diasDesde(S.ajustes.ultimaExportacion);
+  if (hayDatos && dExp >= 7) box.append(el('div', { class: 'banner warn' },
+    el('b', null, '🛟 ' + (dExp === Infinity ? 'Aún no tienes copia de seguridad.' : 'Hace ' + dExp + ' días de tu última copia.')),
+    ' Tus registros viven solo en este teléfono. En el menú que se abre elige "Guardar en Archivos" → iCloud Drive.',
+    el('button', { class: 'btn primary', onclick: () => exportarDatos().then(() => renderHoy()) }, 'Guardar copia ahora')));
+  const ult = (S.medidas || []).slice().sort((a, b) => b.fecha.localeCompare(a.fecha))[0];
+  if (hayDatos && (!ult || diasDesde(ult.fecha) >= 28)) box.append(el('div', { class: 'banner' },
+    el('b', null, '📏 ' + (ult ? 'Toca medir: ' + diasDesde(ult.fecha) + ' días desde la última vez.' : 'Toma tus medidas de inicio.')),
+    ' Brazo, pecho y hombros, una vez cada 4 semanas. Es la mejor señal de que estás ganando músculo mientras bajas grasa.',
+    el('button', { class: 'btn', onclick: () => mostrar('yo') }, 'Ir a Medidas')));
+  return box.childNodes.length ? box : null;
 }
 
 function estado(ej, reg) {
@@ -1093,8 +1246,34 @@ function renderYo() {
   $('p-sexo').value = S.perfil.sexo || '';
   if (!editCuerpo) { $('c-fecha').value = hoyISO(); }
   if (!editSueno) { $('s-fecha').value = hoyISO(); }
-  pintarCuerpo(); pintarSueno(); pintarExport();
+  pintarCuerpo(); pintarSueno(); pintarExport(); pintarMedidas();
 }
+const CAMPOS_MED = [['brazo', 'Brazo'], ['pecho', 'Pecho'], ['hombros', 'Hombros']];
+function pintarMedidas() {
+  if (!$('m-fecha').value) $('m-fecha').value = hoyISO();
+  const box = $('m-list'); box.innerHTML = '';
+  const lista = (S.medidas || []).slice().sort((a, b) => a.fecha.localeCompare(b.fecha));
+  if (!lista.length) { box.append(el('div', { class: 'empty' }, 'Sin medidas todavía. Toma las de inicio esta semana.')); return; }
+  const primera = lista[0];
+  for (const m of lista.slice().reverse()) {
+    const partes = CAMPOS_MED.filter(([k]) => m[k] !== null && m[k] !== undefined).map(([k, t]) => {
+      const d = m !== primera && primera[k] !== null && primera[k] !== undefined ? m[k] - primera[k] : null;
+      return t + ' ' + fmt(m[k]) + (d !== null ? ' (' + (d >= 0 ? '+' : '') + fmt(Math.round(d * 10) / 10) + ')' : '');
+    });
+    box.append(el('div', { class: 'item' },
+      el('div', { class: 'grow' }, el('div', { style: 'font-weight:600' }, partes.join(' · ')), el('div', { class: 'small muted' }, fechaCorta(m.fecha) + (m === primera ? ' · inicio' : ' · cambio desde el inicio entre paréntesis'))),
+      el('button', { class: 'btn small danger', onclick: () => { if (confirm('¿Borrar estas medidas?')) { S.medidas = S.medidas.filter((x) => x.id !== m.id); guardar(); pintarMedidas(); } } }, 'Borrar')));
+  }
+}
+$('m-guardar').addEventListener('click', () => {
+  const fecha = $('m-fecha').value || hoyISO();
+  const v = Object.fromEntries(CAMPOS_MED.map(([k]) => [k, parseNum($('m-' + k).value)]));
+  if (CAMPOS_MED.every(([k]) => v[k] === null)) { toast('Escribe al menos una medida'); return; }
+  S.medidas = (S.medidas || []).filter((x) => x.fecha !== fecha);
+  S.medidas.push(Object.assign({ id: uid(), fecha }, v));
+  for (const [k] of CAMPOS_MED) $('m-' + k).value = '';
+  guardar(); pintarMedidas(); toast('Medidas guardadas');
+});
 for (const [id, campo] of [['p-edad', 'edad'], ['p-altura', 'altura'], ['p-sexo', 'sexo']]) {
   $(id).addEventListener(id === 'p-sexo' ? 'change' : 'input', (e) => { S.perfil[campo] = e.target.value.trim(); guardar(); });
 }
@@ -1158,7 +1337,8 @@ function pintarExport() {
   const u = S.ajustes.ultimaExportacion;
   $('ultima-export').textContent = u ? 'Última exportación: ' + new Date(u).toLocaleString('es') : 'Aún no has exportado.';
 }
-$('exportar').addEventListener('click', async () => {
+$('exportar').addEventListener('click', () => exportarDatos());
+async function exportarDatos() {
   const datos = JSON.stringify(Object.assign({ app: 'registro-pesas', exportado: new Date().toISOString() }, S), null, 1);
   const nombre = 'registro-pesas-' + hoyISO() + '.json';
   const blob = new Blob([datos], { type: 'application/json' });
@@ -1173,7 +1353,7 @@ $('exportar').addEventListener('click', async () => {
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
   S.ajustes.ultimaExportacion = new Date().toISOString(); guardar(); pintarExport();
-});
+}
 $('importar').addEventListener('click', () => $('importar-file').click());
 $('importar-file').addEventListener('change', async (e) => {
   const f = e.target.files[0]; e.target.value = '';
@@ -1674,7 +1854,7 @@ $('prog-sel').addEventListener('change', (e) => {
 });
 
 // ---------- Actualización automática: si hay una versión nueva publicada, recarga sola.
-const VERSION = '8.2';
+const VERSION = '8.3';
 async function buscarActualizacion() {
   if (location.protocol !== 'https:') return;
   try {
