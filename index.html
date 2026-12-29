@@ -944,14 +944,14 @@ function sesionesProgreso() {
     const tipo = tipoDe(r);
     const fecha = r.fecha || (r.actualizado || '').slice(0, 10) || '0000-00-00';
     const lista = (g[c] = g[c] || []);
-    let ses = lista.find((x) => x.fecha === fecha && x.prog === (r.prog || 'v1'));
+    let ses = lista.find((x) => x.prog === (r.prog || 'v1') && x.semana === r.semana && x.dia === r.dia);
     if (!ses) { ses = { fecha, prog: r.prog || 'v1', semana: r.semana, dia: r.dia, tipo, series: [], nombres: new Set(), reg: r }; lista.push(ses); }
     ses.series = ses.series.concat(L.seriesAnotadas(r.series));
     ses.nombres.add(r.nombre);
   }
   for (const c of Object.keys(g)) {
     const l = g[c];
-    l.sort((x, y) => x.fecha.localeCompare(y.fecha));
+    l.sort((x, y) => (x.prog === 'v1' ? 0 : 1) - (y.prog === 'v1' ? 0 : 1) || x.semana - y.semana || x.fecha.localeCompare(y.fecha));
     for (const x of l) {
       const an = L.serieAncla(x.series);
       x.peso = an ? an.w : null; x.reps = an ? an.r : null;
