@@ -1007,8 +1007,9 @@ function graficoEjercicio(ses, met) {
   pts.forEach((p, k) => add('circle', { cx: X(k), cy: Y(p.v), r: 3, fill: p.x.prog === 'v1' ? '#9aa3b2' : '#4f9cff' }));
   const u = pts[n - 1];
   add('text', { x: X(n - 1), y: Y(u.v) > 24 ? Y(u.v) - 7 : Y(u.v) + 15, fill: '#f2f4f8', 'font-size': 10, 'font-weight': 700, 'text-anchor': 'end' }).textContent = met === 'peso' && u.x.tipo !== 'tiempo' ? fmt(u.v) + '×' + u.x.reps : etq(u.v);
-  add('text', { x: padL, y: H - 3, fill: '#9aa3b2', 'font-size': 10 }).textContent = fechaCorta(pts[0].x.fecha);
-  add('text', { x: W - padR, y: H - 3, fill: '#9aa3b2', 'font-size': 10, 'text-anchor': 'end' }).textContent = fechaCorta(u.x.fecha);
+  // Eje X: semana de cada sesión (S1, S2…). Con muchas sesiones, solo algunas para que no se encimen.
+  const paso = Math.max(1, Math.ceil(n / 8));
+  pts.forEach((p, k) => { if (k % paso === 0 || k === n - 1) add('text', { x: X(k), y: H - 3, fill: p.x.prog === 'v1' ? '#6b7383' : '#9aa3b2', 'font-size': 10, 'text-anchor': 'middle' }).textContent = 'S' + p.x.semana; });
   return el('div', { class: 'chart' }, svg);
 }
 function slotActualDe(c) {
@@ -1082,6 +1083,7 @@ function renderProgreso() {
     box.append(card);
   }
   if (!pintadas) box.append(el('p', { class: 'empty' }, 'Aún no hay registros aquí. Cuando anotes series en Hoy, verás la gráfica de cada ejercicio.'));
+  box.append(el('p', { class: 'small muted', style: 'text-align:center;margin:16px 0' }, 'Versión ' + VERSION + ' · S = semana del programa (gris = programa anterior)'));
 }
 
 // ---------- YO
@@ -1671,7 +1673,24 @@ $('prog-sel').addEventListener('change', (e) => {
   guardar(); renderHoy();
 });
 
+// ---------- Actualización automática: si hay una versión nueva publicada, recarga sola.
+const VERSION = '8.2';
+async function buscarActualizacion() {
+  if (location.protocol !== 'https:') return;
+  try {
+    const t = await fetch('index.html?u=' + Date.now(), { cache: 'no-store' }).then((r) => r.text());
+    const m = t.match(/const VERSION = '([^']+)'/);
+    if (m && m[1] !== VERSION && sessionStorage.getItem('recargadoA') !== m[1]) {
+      sessionStorage.setItem('recargadoA', m[1]);
+      toast('Actualizando la app…');
+      setTimeout(() => location.reload(), 600);
+    }
+  } catch (e) { /* sin internet: sigue con la copia guardada */ }
+}
+
 mostrar(S.ajustes.vista || 'hoy');
+buscarActualizacion();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) buscarActualizacion(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.ajustes.vista === 'plan') renderPlan(); });
 
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
